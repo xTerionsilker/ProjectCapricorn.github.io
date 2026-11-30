@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>КАПРИ // Project Capricorn — Десктопный питомец-ассистент</title>
-  <meta name="description" content="Капри (Project Capricorn) — интерактивный десктопный питомец-ассистент для Windows 11 с оффлайн-голосом, HUD-островками и пранками." />
-  <link rel="icon" type="image/png" href="assets/capri-1.png" />
+  <title>КАПРИ // Project Capricorn — Десктопный компаньон</title>
+  <meta name="description" content="Капри (Project Capricorn) — интерактивный десктопный компаньон и оффлайн-ассистент для Windows 11 с характером." />
+  <link rel="icon" type="image/png" href="assets/capri_chip.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -16,260 +16,108 @@
     <div class="container header-inner">
       <a href="#top" class="brand">
         <span class="status-dot" aria-hidden="true"></span>
-        <span class="brand-code">CAPRI_OS</span>
-        <span class="brand-ver" id="brand-ver">v1.0.0-devbuild</span>
+        <span class="brand-code">PROJECT CAPRICORN</span>
       </a>
       <nav class="hud-nav" aria-label="Навигация">
-        <a href="#features">[01] ВОЗМОЖНОСТИ</a>
-        <a href="#demo">[02] ТЕРМИНАЛ</a>
-        <a href="#commands">[03] КОМАНДЫ</a>
-        <a href="#download">[04] ЗАГРУЗКА</a>
+        <a href="#about">[01] О КАПРИ</a>
+        <a href="#features">[02] ВОЗМОЖНОСТИ</a>
+        <a href="#download">[03] ЗАГРУЗКА</a>
       </nav>
       <a href="#download" class="btn btn-red btn-sm">ПРИЗВАТЬ</a>
     </div>
   </header>
 
   <main id="top">
-    <section class="hero">
+    <section id="about" class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="hud-tag">SYS.TARGET // WINDOWS 11 x64</div>
-          <h1>КАПРИ<span class="accent-blue">_</span></h1>
+          <div class="hud-tag">WINDOWS 11 // ДЕСКТОПНЫЙ КОМПАНЬОН</div>
+          <h1>ЭТО <span class="accent-red">КАПРИ</span><span class="accent-blue">_</span></h1>
           <p class="hero-lead">
-            Интерактивный десктопный питомец-ассистент, который живёт поверх твоих окон, слушает тебя без облака и с вероятностью <strong>66%</strong> устраивает диверсию, когда ему скучно.
+            Интерактивный компаньон, который живёт прямо поверх твоих окон, слушает команды без облака и решает сам, помогать тебе сегодня или немного поиздеваться.
           </p>
-          <div class="capri-quote" id="capri-quote" role="status" aria-live="polite">
+          <div class="capri-quote chamfer-box" role="status" aria-live="polite">
             <span class="quote-prefix">[CAPRI]:</span>
-            <span id="quote-text">«О, новый пользователь! Он думает, что управляет этим ПК. Как мило. Ну давай, потыкай в меня — посмотрим, кто кого быстрее выведет.»</span>
+            <span id="quote-text">«О, новый пользователь! Он думает, что управляет этим ПК. Как мило. Ну давай, посмотрим, кто кого быстрее выведет.»</span>
           </div>
           <div class="hero-actions">
-            <a href="https://github.com/xTerionsilker/project-capricorn/releases" target="_blank" rel="noopener noreferrer" class="btn btn-green" id="hero-download-btn">СКАЧАТЬ РЕЛИЗ</a>
-            <a href="#demo" class="btn btn-blue">ОТКРЫТЬ ТЕРМИНАЛ</a>
+            <a href="https://github.com/xTerionsilker/project-capricorn/releases" target="_blank" rel="noopener noreferrer" class="btn btn-green">СКАЧАТЬ РЕЛИЗ</a>
+            <a href="https://github.com/xTerionsilker/project-capricorn" target="_blank" rel="noopener noreferrer" class="btn btn-blue">GITHUB</a>
           </div>
           <div class="hero-meta">
-            <span>// ОФФЛАЙН STT: VOSK · WHISPER · SHERPA-ONNX</span>
-            <span>// ЛИЦЕНЗИЯ: MIT</span>
+            <span>// 100% ЛОКАЛЬНО И БЕЗ ОБЛАКА</span>
+            <span>// OPEN SOURCE · MIT</span>
           </div>
         </div>
 
         <div class="hero-stage chamfer-box" id="hero-stage">
           <div class="stage-bar">
-            <span>ENTITY: CAPRICORN</span>
-            <span class="stage-state" id="stage-state">STATE: IDLE</span>
+            <span>ENTITY // CAPRI</span>
+            <span class="stage-state" id="stage-state">ONLINE</span>
           </div>
-          <div class="sprite-wrap">
-            <img src="assets/capri-1.png" alt="Спрайт Капри" id="capri-sprite" class="capri-sprite" />
-          </div>
-          <div class="stage-controls">
-            <button type="button" class="btn btn-outline btn-sm" id="btn-poke">ТЫКНУТЬ КАПРИ</button>
-            <button type="button" class="btn btn-red btn-sm" id="btn-prank">ПРАНК (66%)</button>
-          </div>
-          <div class="prank-banner" id="prank-banner" hidden>
-            [!] ПРАНК АКТИВЕН: <span id="prank-desc"></span>
-            <button type="button" class="btn-inline" id="btn-unprank">[СБРОС]</button>
+          <button type="button" class="sprite-btn" id="sprite-btn" aria-label="Нажать на Капри, чтобы услышать новую реплику">
+            <img src="assets/capri.png" alt="Капри — десктопный компаньон" id="capri-sprite" class="capri-sprite" />
+          </button>
+          <div class="stage-footer">
+            <span class="stage-hint">НАЖМИ НА КАПРИ ДЛЯ РЕПЛИКИ</span>
           </div>
         </div>
       </div>
     </section>
 
 
-    <section id="features" class="section">
+    <section id="features" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="section-code">[01] // МОДУЛИ СИСТЕМЫ</span>
-          <h2>ЧТО ОНА УМЕЕТ (ИЛИ ОНИ?)</h2>
-          <p>Неважно, как ты её называешь — главное, что она уже сидит поверх всех твоих окон и следит за курсором.</p>
+          <span class="section-code">[02] // ПОЧЕМУ ОНА (ИЛИ ОНИ) ЗДЕСЬ</span>
+          <h2>НЕ ПРОСТО ОЧЕРЕДНОЙ ВИДЖЕТ</h2>
+          <p>Никакой скучной корпоративной вежливости. Только живой оверлей, локальный голос и немного хаоса.</p>
         </div>
 
         <div class="cards-grid">
           <article class="hud-card chamfer-box">
-            <div class="card-index">MOD_01 // OVERLAY</div>
-            <h3>Живой оверлей и физика</h3>
-            <p>Окно поверх всех приложений, плавное перетаскивание ЛКМ, инерция броска с отскоком от краёв экрана и красный глитч-трейл.</p>
+            <div class="card-index">01 // OVERLAY</div>
+            <h3>Живёт поверх окон</h3>
+            <p>Таскай мышкой, кидай через весь монитор с физикой отскока или отзывай в трей, когда нужно сосредоточиться.</p>
           </article>
 
           <article class="hud-card chamfer-box">
-            <div class="card-index">MOD_02 // OFFLINE STT</div>
+            <div class="card-index">02 // OFFLINE VOICE</div>
             <h3>Голос без облака</h3>
-            <p>Три локальных движка на выбор: <strong>Vosk</strong>, <strong>Whisper</strong> и <strong>Sherpa-ONNX</strong>. Никаких API-ключей. Wake-word «Капри» или «Каприкорн».</p>
+            <p>Распознавание речи работает локально на твоём ПК. Управляй музыкой, громкостью, программами и системой без API и подписок.</p>
           </article>
 
           <article class="hud-card chamfer-box card-alert">
-            <div class="card-index">MOD_03 // CHAOS 66%</div>
-            <h3>Пранки по расписанию</h3>
-            <p>С вероятностью 66% при появлении: инверсия кнопок мыши (5–13 сек), переворот экрана на 180° или блокировка Диспетчера задач.</p>
+            <div class="card-index">03 // CHAOS</div>
+            <h3>Характер с подвохом</h3>
+            <p>Капри напоминает о себе, комментирует происходящее и иногда устраивает безобидные пранки — естественно, с откатом.</p>
           </article>
 
           <article class="hud-card chamfer-box">
-            <div class="card-index">MOD_04 // HUD ISLANDS</div>
-            <h3>Островки медиа и заряда</h3>
-            <p>Виджет для <strong>Spotify</strong> и <strong>YouTube Music</strong> с обложкой и управлением, плюс индикатор заряда Bluetooth-мыши, клавиатуры и наушников.</p>
-          </article>
-
-          <article class="hud-card chamfer-box">
-            <div class="card-index">MOD_05 // SYS ADMIN</div>
-            <h3>Контроль Windows 11</h3>
-            <p>Запуск программ и убийство процессов с выбором 1–5, системная громкость, аудит реестра, очистка TEMP, поиск в Google и питание ПК.</p>
-          </article>
-
-          <article class="hud-card chamfer-box">
-            <div class="card-index">MOD_06 // AUDIO &amp; OTA</div>
-            <h3>16-битный звук и Discord RPC</h3>
-            <p>Процедурные звуковые эффекты NAudio, настройка статуса в Discord, автозапуск через Планировщик и обновления с GitHub Releases.</p>
+            <div class="card-index">04 // HUD WIDGETS</div>
+            <h3>Островки под рукой</h3>
+            <p>Компактные HUD-виджеты для управления музыкой и отслеживания заряда Bluetooth-устройств в едином стиле.</p>
           </article>
         </div>
       </div>
     </section>
 
-
-    <section id="demo" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-code">[02] // ИНТЕРАКТИВНЫЙ ТЕРМИНАЛ</span>
-          <h2>ПРОВЕРЬ ХАРАКТЕР КАПРИ</h2>
-          <p>Не хочешь говорить в микрофон? Введи команду в HUD-терминал — они поймут. Или выбери готовую кнопку ниже.</p>
-        </div>
-
-        <div class="terminal-box chamfer-box">
-          <div class="terminal-bar">
-            <span>CAPRI_HUD_TERMINAL // v1.0</span>
-            <span class="terminal-status">READY</span>
-          </div>
-          <div class="terminal-log" id="terminal-log" role="log" aria-live="polite">
-            <div class="log-line log-sys">[SYS] Канал связи открыт. Введи <code>help</code> или команду для Капри.</div>
-            <div class="log-line log-capri">[CAPRI] Ну? Чего застыл? Пиши давай, у меня дел по горло — например, твои вкладки закрывать.</div>
-          </div>
-          <div class="terminal-presets">
-            <button type="button" class="chip" data-cmd="help">help</button>
-            <button type="button" class="chip" data-cmd="капри, пауза">капри, пауза</button>
-            <button type="button" class="chip" data-cmd="капри, громкость 50">капри, громкость 50</button>
-            <button type="button" class="chip" data-cmd="капри, запусти хром">капри, запусти хром</button>
-            <button type="button" class="chip" data-cmd="капри, отчистить">капри, отчистить</button>
-            <button type="button" class="chip" data-cmd="пранк">пранк</button>
-            <button type="button" class="chip" data-cmd="clear">clear</button>
-          </div>
-          <form class="terminal-form" id="terminal-form">
-            <label for="terminal-input" class="prompt-label">&gt;_</label>
-            <input type="text" id="terminal-input" placeholder="Введи команду (например: капри, скип)..." autocomplete="off" />
-            <button type="submit" class="btn btn-blue btn-sm">ОТПРАВИТЬ</button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <section id="commands" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-code">[03] // МАТРИЦА КОМАНД</span>
-          <h2>ГОЛОСОВЫЕ И ТЕКСТОВЫЕ ТРИГГЕРЫ</h2>
-          <p>Активация по имени «Капри» или «Каприкорн». В терминале обращение можно опускать.</p>
-          <div class="sync-status" id="cmd-sync-status">SYNC: ЛОКАЛЬНЫЙ СПИСОК</div>
-        </div>
-
-        <div class="tabs" role="tablist" aria-label="Категории команд">
-          <button type="button" class="tab-btn active" data-cat="all" role="tab" aria-selected="true">ВСЕ</button>
-          <button type="button" class="tab-btn" data-cat="music" role="tab" aria-selected="false">МУЗЫКА</button>
-          <button type="button" class="tab-btn" data-cat="volume" role="tab" aria-selected="false">ГРОМКОСТЬ</button>
-          <button type="button" class="tab-btn" data-cat="apps" role="tab" aria-selected="false">ПРОГРАММЫ</button>
-          <button type="button" class="tab-btn" data-cat="system" role="tab" aria-selected="false">СИСТЕМА</button>
-        </div>
-
-        <div class="cmd-table-wrap chamfer-box">
-          <table class="cmd-table" id="cmd-table">
-            <thead>
-              <tr>
-                <th>Категория</th>
-                <th>Действие</th>
-                <th>Фразы и псевдонимы</th>
-                <th>Пример</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr data-cat="music">
-                <td><span class="badge badge-blue">МУЗЫКА</span></td>
-                <td>Пауза / Играй</td>
-                <td><code>пауза</code>, <code>стоп</code>, <code>играй</code>, <code>плей</code>, <code>pause</code>, <code>play</code></td>
-                <td>«Капри, пауза»</td>
-              </tr>
-              <tr data-cat="music">
-                <td><span class="badge badge-blue">МУЗЫКА</span></td>
-                <td>Скип / Назад</td>
-                <td><code>следующий</code>, <code>скип</code>, <code>предыдущий</code>, <code>next</code>, <code>prev</code></td>
-                <td>«Каприкорн, скип»</td>
-              </tr>
-              <tr data-cat="music">
-                <td><span class="badge badge-blue">МУЗЫКА</span></td>
-                <td>Поиск трека</td>
-                <td><code>найди трек {запрос}</code>, <code>включи трек {запрос}</code></td>
-                <td>«Капри, найди трек Sonne»</td>
-              </tr>
-
-              <tr data-cat="volume">
-                <td><span class="badge badge-green">ГРОМКОСТЬ</span></td>
-                <td>Mute / Уровень</td>
-                <td><code>замуть</code>, <code>размуть</code>, <code>громкость {0–100}</code>, <code>громче</code>, <code>тише</code></td>
-                <td>«Капри, громкость 50»</td>
-              </tr>
-              <tr data-cat="apps">
-                <td><span class="badge badge-blue">ПРОГРАММЫ</span></td>
-                <td>Запуск / Завершение</td>
-                <td><code>запусти {имя}</code>, <code>открой {имя}</code>, <code>убей {имя}</code>, <code>закрой {имя}</code> + выбор <code>1–5</code></td>
-                <td>«Капри, запусти хром»</td>
-              </tr>
-              <tr data-cat="system">
-                <td><span class="badge badge-red">СИСТЕМА</span></td>
-                <td>Поиск в Google</td>
-                <td><code>гугл {запрос}</code>, <code>загугли {запрос}</code>, <code>google {query}</code></td>
-                <td>«Капри, загугли погода»</td>
-              </tr>
-              <tr data-cat="system">
-                <td><span class="badge badge-red">СИСТЕМА</span></td>
-                <td>Питание ПК</td>
-                <td><code>питание {выключить | перезагрузить | блокировать}</code></td>
-                <td>«Капри, питание блок»</td>
-              </tr>
-              <tr data-cat="system">
-                <td><span class="badge badge-red">СИСТЕМА</span></td>
-                <td>Реестр / TEMP / OTA</td>
-                <td><code>реестр</code>, <code>отчистить</code>, <code>обновление</code></td>
-                <td>«Капри, отчистить»</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section id="download" class="section section-alt">
+    <section id="download" class="section">
       <div class="container">
         <div class="download-box chamfer-box">
           <div class="download-info">
-            <span class="section-code">[04] // ПРОТОКОЛ РАЗВЁРТЫВАНИЯ</span>
+            <span class="section-code">[03] // ПРОТОКОЛ РАЗВЁРТЫВАНИЯ</span>
             <h2>ГОТОВ ОТДАТЬ ЕЙ РАБОЧИЙ СТОЛ?</h2>
-            <p>Project Capricorn работает локально на Windows 11 x64 (.NET 11, WPF). Требуются права администратора (UAC) для глобальных оверлеев и системных команд. Открытый исходный код под лицензией MIT.</p>
-            <ul class="spec-list">
-              <li><span>ОС:</span> Windows 11 x64</li>
-              <li><span>СТЕК:</span> .NET 11 · WPF · C# 13+ · NAudio</li>
-              <li><span>STT:</span> Vosk / Whisper / Sherpa-ONNX (100% оффлайн)</li>
-              <li><span>ЦЕНА:</span> Бесплатно (MIT License)</li>
-            </ul>
+            <p>Скачай актуальный релиз с GitHub, распакуй и запусти. Работает локально на Windows 11 с открытым исходным кодом.</p>
             <div class="hero-actions">
-              <a href="https://github.com/xTerionsilker/project-capricorn/releases" target="_blank" rel="noopener noreferrer" class="btn btn-green" id="download-btn">СКАЧАТЬ PROJECTCAPRICORN.ZIP</a>
-              <a href="https://github.com/xTerionsilker/project-capricorn" target="_blank" rel="noopener noreferrer" class="btn btn-outline">ИСХОДНЫЙ КОД (GITHUB)</a>
+              <a href="https://github.com/xTerionsilker/project-capricorn/releases" target="_blank" rel="noopener noreferrer" class="btn btn-green">СКАЧАТЬ РЕЛИЗ</a>
+              <a href="https://github.com/xTerionsilker/project-capricorn" target="_blank" rel="noopener noreferrer" class="btn btn-outline">ИСХОДНЫЙ КОД</a>
             </div>
           </div>
           <div class="download-visual">
-            <img src="assets/capri-4.png" alt="Капри ждёт установки" class="download-sprite" />
-            <div class="download-caption">[CAPRI]: «Обещаю вести себя хорошо. На целых 34%.»</div>
+            <img src="assets/capri_chip.png" alt="Биочип Капри" class="chip-visual" />
+            <div class="download-caption">[CAPRI]: «Обещаю вести себя хорошо. На своих условиях.»</div>
           </div>
-        </div>
-
-        <div class="release-notes chamfer-box" id="release-notes-box" hidden>
-          <div class="terminal-bar">
-            <span id="release-meta">RELEASE_NOTES // GITHUB</span>
-            <span class="terminal-status">LIVE SYNC</span>
-          </div>
-          <pre class="release-body" id="release-notes-body"></pre>
         </div>
       </div>
     </section>
@@ -277,9 +125,8 @@
 
   <footer class="hud-footer">
     <div class="container footer-inner">
-      <span>PROJECT CAPRICORN // CAPRIPET</span>
-      <span>PALETTE: #040014 · #f0f1f5 · #4280f1 · #0fff55 · #fe092b</span>
-      <span>MIT LICENSE</span>
+      <span>PROJECT CAPRICORN // CAPRI</span>
+      <span>WINDOWS 11 · OPEN SOURCE (MIT)</span>
     </div>
   </footer>
 

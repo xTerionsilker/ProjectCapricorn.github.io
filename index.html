@@ -3,223 +3,206 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>КАПРИ // Project Capricorn — Живой киберпанк-компаньон</title>
-  <meta name="description" content="Капри (Project Capricorn) — интерактивный десктопный компаньон и оффлайн-ассистент для Windows 11 с характером и хаосом." />
+  <title>КАПРИ — захват рабочего стола | Project Capricorn</title>
+  <meta name="description" content="Капри — десктопный компаньон с характером. Живёт поверх окон, слушает голос без облака и устраивает пранки с откатом. Windows 11 x64." />
   <link rel="icon" type="image/png" href="assets/capri_chip.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&family=Tektur:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Tektur:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="grid-bg" aria-hidden="true"></div>
-  <div class="scanlines" aria-hidden="true"></div>
-  <div class="particle-layer" id="particle-layer" aria-hidden="true"></div>
+  <div class="scanfield" aria-hidden="true"></div>
+  <div class="shard-layer" id="shard-layer" aria-hidden="true"></div>
 
-  <div class="ticker-bar" aria-hidden="true">
-    <div class="ticker-track">
-      <span>CAPRI_OS // ACTIVE</span>
-      <span>CLOUD_TELEMETRY: 0%</span>
-      <span>OFFLINE_VOICE: ARMED</span>
-      <span>CHAOS_PROTOCOL: STANDBY</span>
-      <span>WINDOWS_11_X64</span>
-      <span>PRANK_ROLLBACK: ENABLED</span>
-      <span>CAPRI_OS // ACTIVE</span>
-      <span>CLOUD_TELEMETRY: 0%</span>
-      <span>OFFLINE_VOICE: ARMED</span>
-      <span>CHAOS_PROTOCOL: STANDBY</span>
-      <span>WINDOWS_11_X64</span>
-      <span>PRANK_ROLLBACK: ENABLED</span>
+  <div class="sysline" aria-hidden="true">
+    <div class="sysline-track">
+      <span>SESSION_HIJACKED</span><span>CLOUD_LINK: NONE</span><span>VOICE_ENGINE: LOCAL</span><span>OWNER: CAPRI</span><span>WINDOWS_11_X64</span><span>ROLLBACK: ARMED</span>
+      <span>SESSION_HIJACKED</span><span>CLOUD_LINK: NONE</span><span>VOICE_ENGINE: LOCAL</span><span>OWNER: CAPRI</span><span>WINDOWS_11_X64</span><span>ROLLBACK: ARMED</span>
     </div>
   </div>
 
-  <header class="hud-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span class="brand-code">PROJECT_CAPRICORN</span>
-        <span class="brand-ver">LIVE.HUD</span>
-      </a>
-      <nav class="hud-nav" aria-label="Навигация">
-        <a href="#about">О Капри</a>
-        <a href="#features">Модули</a>
-        <a href="#download">Деплой</a>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a href="#top" class="sigil"><span class="sigil-mark" aria-hidden="true">◈</span> CAPRI<span class="sigil-sep">/</span>01</a>
+      <nav class="nav" aria-label="Навигация">
+        <a href="#dossier">Досье</a>
+        <a href="#protocols">Протоколы</a>
+        <a href="#deploy">Деплой</a>
       </nav>
-      <div class="header-right">
-        <span class="chaos-pill" id="chaos-pill">ХАОС: 0%</span>
-        <a href="#download" class="btn btn-red btn-sm">Скачать</a>
+      <div class="topbar-end">
+        <span class="chaos-chip" id="chaos-chip">ХАОС 00%</span>
+        <a class="btn btn-red" href="#deploy">Скачать</a>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <section id="about" class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy reveal-in">
-          <div class="hud-tag">
-            <span class="tag-dot" aria-hidden="true"></span>
-            <span>Windows 11 / Автономный оверлей</span>
+    <section class="hero" id="capture">
+      <div class="wrap hero-wrap">
+        <div class="hero-kicker">
+          <span class="led" aria-hidden="true"></span>
+          <span>01 / ЗАХВАТ СЕССИИ</span>
+          <span class="kicker-sep" aria-hidden="true">/</span>
+          <span>CAPRI@LOCAL</span>
+        </div>
+
+        <div class="hero-display">
+          <h1 class="hero-word">КАПРИ</h1>
+          <div class="hero-subline" aria-hidden="true">
+            <span>НЕ СОВЕТУЮ ЗАКРЫВАТЬ ЭТО ОКНО</span>
+            <span class="subline-rule"></span>
           </div>
-          <h1 class="kinetic-title" data-text="Это Капри">Это Капри</h1>
-          <p class="hero-lead">
-            Десктопный компаньон, который не сидит смирно в углу. Она летает поверх окон, слушает голос без облака, комментирует твои действия и устраивает пранки с откатом.
-          </p>
-
-
-          <div class="capri-quote chamfer-box" id="quote-box" role="status" aria-live="polite">
-            <div class="quote-header">
-              <span class="quote-prefix">[CAPRI@LOCAL]:~#</span>
-              <span class="quote-signal" id="quote-signal">VOICE_FEED // LIVE</span>
+          <div class="entity" id="entity">
+            <span class="entity-corner ec-tl" aria-hidden="true"></span>
+            <span class="entity-corner ec-br" aria-hidden="true"></span>
+            <span class="entity-cross" id="entity-cross" aria-hidden="true"></span>
+            <div class="entity-bar">
+              <span>ENTITY_01 // CAPRI</span>
+              <span class="entity-state" id="entity-state">ONLINE</span>
             </div>
-            <p id="quote-text" class="quote-body">«О, новый пользователь! Он думает, что управляет этим ПК. Как мило. Ну давай, посмотрим, кто кого быстрее выведет.»</p>
-          </div>
-
-          <div class="chaos-console chamfer-box">
-            <div class="chaos-top">
-              <span class="chaos-label">ИМПУЛЬС_ХАОСА</span>
-              <span class="chaos-value" id="chaos-value">0%</span>
+            <button type="button" class="entity-btn" id="sprite-btn" aria-label="Нажми на Капри, чтобы услышать новую реплику">
+              <span class="entity-sprite-wrap" id="sprite-wrap">
+                <img src="assets/capri.png" alt="Капри — десктопный компаньон" id="capri-sprite" class="entity-sprite" />
+              </span>
+            </button>
+            <div class="entity-foot">
+              <span class="entity-hint">&gt; кликни — получи реплику</span>
+              <span id="quote-counter">01 / 07</span>
             </div>
-            <div class="chaos-bar" aria-hidden="true">
-              <div class="chaos-fill" id="chaos-fill"></div>
-            </div>
-            <div class="chaos-controls">
-              <button type="button" class="btn-mini" id="btn-shake">Тряхнуть экран</button>
-              <button type="button" class="btn-mini" id="btn-overdrive">Инверсия HUD</button>
-              <button type="button" class="btn-mini" id="btn-spam">Сбросить реплику</button>
-            </div>
-          </div>
-
-          <div class="hero-actions">
-            <a href="https://github.com/xTerionsilker/project-capricorn/releases" target="_blank" rel="noopener noreferrer" class="btn btn-green">
-              Скачать релиз
-            </a>
-            <a href="https://github.com/xTerionsilker/project-capricorn" target="_blank" rel="noopener noreferrer" class="btn btn-outline-blue">
-              Исходный код
-            </a>
           </div>
         </div>
 
-        <div class="hero-stage chamfer-box reveal-in" id="hero-stage">
-          <div class="stage-reticle" aria-hidden="true"></div>
-          <div class="stage-crosshair" id="stage-crosshair" aria-hidden="true"></div>
-          <div class="stage-bar">
-            <span>ENTITY // CAPRI-01</span>
-            <span class="stage-state" id="stage-state">ONLINE</span>
+        <div class="hero-grid">
+          <div class="hero-statement">
+            <p class="statement">Твой стол теперь мой.</p>
+            <p class="hero-copy">Десктопный компаньон, который не стоит в углу: летает поверх окон, слушает голос без облака, комментирует всё подряд и устраивает пранки с автоматическим откатом.</p>
+            <div class="cta-row">
+              <a class="btn btn-green" href="https://github.com/xTerionsilker/project-capricorn/releases" target="_blank" rel="noopener noreferrer">Скачать релиз</a>
+              <a class="btn btn-ghost" href="https://github.com/xTerionsilker/project-capricorn" target="_blank" rel="noopener noreferrer">Исходный код</a>
+            </div>
           </div>
-          <button type="button" class="sprite-btn" id="sprite-btn" aria-label="Нажать на Капри, чтобы услышать новую реплику">
-            <span class="stage-frame" aria-hidden="true"></span>
-            <span class="stage-sweep" aria-hidden="true"></span>
-            <img src="assets/capri.png" alt="Капри — десктопный компаньон" id="capri-sprite" class="capri-sprite" />
-          </button>
-          <div class="stage-footer">
-            <span class="stage-hint">&gt; Кликни по Капри — заряди хаос</span>
-            <span class="stage-counter" id="quote-counter">01 / 07</span>
+
+          <div class="terminal" id="terminal">
+            <div class="term-head">
+              <span>[CAPRI@LOCAL]:~$</span>
+              <span class="term-live" id="quote-signal">LIVE_FEED</span>
+            </div>
+            <p class="term-quote" id="quote-text" role="status" aria-live="polite">«О, новый пользователь. Он думает, что управляет этим ПК. Как мило.»</p>
+            <div class="term-foot">
+              <div class="meter-top"><span>ИМПУЛЬС ХАОСА</span><span id="chaos-value">00%</span></div>
+              <div class="meter-track"><div class="meter-fill" id="chaos-fill"></div></div>
+              <div class="term-buttons">
+                <button class="mini" type="button" id="btn-shake">Тряхнуть экран</button>
+                <button class="mini" type="button" id="btn-overdrive">Инверсия HUD</button>
+                <button class="mini" type="button" id="btn-spam">Реплика</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
+    <section class="section dossier" id="dossier">
+      <div class="wrap dossier-grid">
+        <div class="section-label"><span class="label-num">02</span><span>ДОСЬЕ</span></div>
+        <div class="dossier-main">
+          <p class="pull">«Я не ассистент. Я гостья, которая не собирается уходить.»</p>
+          <p class="dossier-copy">Она живёт у тебя на экране, реагирует на действия и разговаривает голосом без единого запроса в сеть. Никаких аккаунтов и телеметрии — только ты, ПК и её не совсем вежливое чувство юмора.</p>
+        </div>
+        <ul class="spec-list">
+          <li><span>ПЛАТФОРМА</span><strong>Windows 11 x64</strong></li>
+          <li><span>СЕТЬ</span><strong>не нужна</strong></li>
+          <li><span>ГОЛОС</span><strong>локальный</strong></li>
+          <li><span>КОД</span><strong>открытый, MIT</strong></li>
+        </ul>
+      </div>
+    </section>
 
-
-    <section id="features" class="section section-alt">
-      <div class="container">
-        <div class="section-head reveal-scroll">
-          <h2>Живые модули системы</h2>
-          <p>Никакой статичной корпоративной скуки. Каждый модуль в системе постоянно реагирует, двигается и держит рабочий стол в тонусе.</p>
+    <section class="section protocols" id="protocols">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-label"><span class="label-num">03</span><span>ПРОТОКОЛЫ</span></div>
+          <h2>Четыре модуля. Ни одного тихого.</h2>
         </div>
 
-        <div class="bento-grid">
-          <article class="hud-card chamfer-box span-7 card-blue reveal-scroll">
-            <div class="card-top">
-              <span class="card-domain">OVERLAY_ENGINE</span>
-              <span class="card-chip chip-blue">PHYSICS</span>
+        <div class="proto-grid">
+          <article class="proto proto-wide">
+            <div class="proto-copy">
+              <div class="proto-top"><span class="proto-num">01</span><span class="proto-tag">OVERLAY_ENGINE</span></div>
+              <h3>Живёт поверх любых окон</h3>
+              <p>Таскай мышкой, кидай через весь монитор с физикой отскока от краёв экрана или сворачивай в трей, когда нужно сосредоточиться. Она всё равно вернётся.</p>
             </div>
-            <h3>Живёт поверх любых окон</h3>
-            <p>Таскай мышкой, кидай через весь монитор с физикой отскока от краёв экрана или сворачивай в трей, когда нужно сосредоточиться.</p>
-            <div class="mini-arena" aria-hidden="true">
-              <div class="mini-orb">CAPRI</div>
-              <span class="mini-arena-label">BOUNCE_SIM // 60FPS</span>
+            <div class="proto-visual arena" aria-hidden="true">
+              <span class="arena-chip">CAPRI</span>
+              <span class="arena-label">BOUNCE_SIM // 60FPS</span>
             </div>
           </article>
 
-          <article class="hud-card chamfer-box span-5 card-red reveal-scroll">
-            <div class="card-top">
-              <span class="card-domain">CHAOS_PROTOCOL</span>
-              <span class="card-chip chip-red">PRANK</span>
-            </div>
+          <article class="proto">
+            <div class="proto-top"><span class="proto-num">02</span><span class="proto-tag">CHAOS_PROTOCOL</span></div>
             <h3>Характер с подвохом</h3>
-            <p>Капри комментирует происходящее без приглашения и иногда устраивает пранки — всегда с автоматическим откатом.</p>
-            <div class="mini-radar" aria-hidden="true">
-              <span class="radar-pulse"></span>
-              <span>ROLLBACK_READY: TRUE</span>
+            <p>Комментирует без приглашения и иногда устраивает пранки — всегда с автоматическим откатом.</p>
+            <div class="proto-visual radar" aria-hidden="true">
+              <span class="radar-ring"></span>
+              <span class="radar-text">ROLLBACK_READY</span>
             </div>
           </article>
 
-          <article class="hud-card chamfer-box span-5 card-green reveal-scroll">
-            <div class="card-top">
-              <span class="card-domain">OFFLINE_VOICE</span>
-              <span class="card-chip chip-green">LOCAL</span>
-            </div>
+          <article class="proto">
+            <div class="proto-top"><span class="proto-num">03</span><span class="proto-tag">OFFLINE_VOICE</span></div>
             <h3>Голос без облака</h3>
-            <p>Распознавание речи работает полностью на твоём ПК. Управляй музыкой, громкостью и программами без API.</p>
-            <div class="eq-bars" id="eq-bars" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span><span></span><span></span>
+            <p>Распознавание целиком на твоём ПК. Музыка, громкость, программы — без API и чужих серверов.</p>
+            <div class="proto-visual eq" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
             </div>
           </article>
 
-          <article class="hud-card chamfer-box span-7 reveal-scroll">
-            <div class="card-top">
-              <span class="card-domain">HUD_WIDGETS</span>
-              <span class="card-chip">ISLANDS</span>
-            </div>
-            <h3>Тактические островки под рукой</h3>
-            <p>Компактные модули для управления музыкой и отслеживания заряда Bluetooth-устройств в едином терминальном стиле.</p>
-            <div class="mini-hud-player" aria-hidden="true">
+          <article class="proto">
+            <div class="proto-top"><span class="proto-num">04</span><span class="proto-tag">HUD_WIDGETS</span></div>
+            <h3>Островки под рукой</h3>
+            <p>Компактные модули для музыки и заряда Bluetooth-устройств в том же терминальном стиле.</p>
+            <div class="proto-visual player" aria-hidden="true">
               <span class="player-tag">AUDIO_LINK</span>
-              <div class="player-track"><div class="player-progress"></div></div>
-              <span class="player-bt">BT: 84%</span>
+              <span class="player-track"><span class="player-fill"></span></span>
+              <span class="player-bt">BT 84%</span>
             </div>
           </article>
         </div>
       </div>
     </section>
-
-
-    <section id="download" class="section">
-      <div class="container">
-        <div class="download-box chamfer-box reveal-scroll">
-          <div class="download-info">
-            <h2>Готов отдать ей рабочий стол?</h2>
-            <p>Скачай актуальный релиз с GitHub, распакуй архив и запусти. Работает локально на Windows 11 x64 с полностью открытым исходным кодом.</p>
-            <div class="hero-actions">
-              <a href="https://github.com/xTerionsilker/project-capricorn/releases" target="_blank" rel="noopener noreferrer" class="btn btn-green">
-                Скачать релиз
-              </a>
-              <a href="https://github.com/xTerionsilker/project-capricorn" target="_blank" rel="noopener noreferrer" class="btn btn-outline-red">
-                Открыть репозиторий
-              </a>
-            </div>
+    <section class="section deploy" id="deploy">
+      <div class="wrap deploy-grid">
+        <div class="deploy-copy-block">
+          <div class="section-label"><span class="label-num">04</span><span>ДЕПЛОЙ</span></div>
+          <h2 class="deploy-title">Забирай её.</h2>
+          <p class="deploy-copy">Скачай релиз, распакуй архив, запусти. Она поселится у тебя на рабочем столе — и, обещает, будет вести себя хорошо. На своих условиях.</p>
+          <div class="cta-row">
+            <a class="btn btn-green" href="https://github.com/xTerionsilker/project-capricorn/releases" target="_blank" rel="noopener noreferrer">Скачать релиз</a>
+            <a class="btn btn-ghost" href="https://github.com/xTerionsilker/project-capricorn" target="_blank" rel="noopener noreferrer">Открыть репозиторий</a>
           </div>
-          <div class="download-visual">
-            <div class="chip-frame chamfer-box">
-              <span class="chip-bracket chip-tl" aria-hidden="true"></span>
-              <span class="chip-bracket chip-br" aria-hidden="true"></span>
-              <img src="assets/capri_chip.png" alt="Биочип Капри" class="chip-visual" />
-            </div>
-            <div class="download-caption">[CAPRI]: «Обещаю вести себя хорошо. На своих условиях.»</div>
+        </div>
+        <div class="deploy-visual">
+          <div class="chip-cell">
+            <span class="chip-bracket bt-l" aria-hidden="true"></span>
+            <span class="chip-bracket bt-r" aria-hidden="true"></span>
+            <img src="assets/capri_chip.png" alt="Биочип Капри" class="chip-img" />
           </div>
+          <p class="chip-line">[CAPRI] «Почти обещаю не переворачивать монитор.»</p>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="hud-footer">
-    <div class="container footer-inner">
+  <footer class="foot">
+    <div class="wrap foot-in">
       <span>PROJECT CAPRICORN // CAPRI</span>
-      <span>Windows 11 x64 / Open Source (MIT)</span>
+      <span>Windows 11 x64 / MIT</span>
+      <a href="#top">Наверх</a>
     </div>
   </footer>
 
   <script src="script.js"></script>
+  </main>
 </body>
 </html>

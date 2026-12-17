@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>КАПРИ — захват рабочего стола | Project Capricorn</title>
-  <meta name="description" content="Капри — десктопный компаньон с характером. Живёт поверх окон, слушает голос без облака и устраивает пранки с откатом. Windows 11 x64." />
+  <title>Капри — цифровой компаньон для Windows 11 | Project Capricorn</title>
+  <meta name="description" content="Капри — компаньон для Windows 11: живой оверлей, голос без облака, HUD-островки, терминал команд, напоминания и календарь. Открытый код, MIT." />
   <link rel="icon" type="image/png" href="assets/capri_chip.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,197 +12,164 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="scanfield" aria-hidden="true"></div>
-  <div class="shard-layer" id="shard-layer" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <div class="edge-bus" aria-hidden="true"></div>
 
-  <div class="sysline" aria-hidden="true">
-    <div class="sysline-track">
-      <span>SESSION_HIJACKED</span><span>CLOUD_LINK: NONE</span><span>VOICE_ENGINE: LOCAL</span><span>OWNER: CAPRI</span><span>WINDOWS_11_X64</span><span>ROLLBACK: ARMED</span>
-      <span>SESSION_HIJACKED</span><span>CLOUD_LINK: NONE</span><span>VOICE_ENGINE: LOCAL</span><span>OWNER: CAPRI</span><span>WINDOWS_11_X64</span><span>ROLLBACK: ARMED</span>
-    </div>
-  </div>
-
-  <header class="topbar">
-    <div class="wrap topbar-in">
-      <a href="#top" class="sigil"><span class="sigil-mark" aria-hidden="true">◈</span> CAPRI<span class="sigil-sep">/</span>01</a>
-      <nav class="nav" aria-label="Навигация">
-        <a href="#dossier">Досье</a>
-        <a href="#protocols">Протоколы</a>
-        <a href="#deploy">Деплой</a>
+  <header class="masthead">
+    <div class="shell masthead-in">
+      <a class="brand" href="#top" aria-label="Project Capricorn — наверх">
+        <span class="brand-glyph" aria-hidden="true">◈</span>
+        <span class="brand-name">PROJECT <b>CAPRICORN</b></span>
+      </a>
+      <nav class="mast-nav" aria-label="Разделы сайта">
+        <a href="#features">Возможности</a>
+        <a href="#data">Данные</a>
+        <a href="#start">Как начать</a>
       </nav>
-      <div class="topbar-end">
-        <span class="chaos-chip" id="chaos-chip">ХАОС 00%</span>
-        <a class="btn btn-red" href="#deploy">Скачать</a>
-      </div>
+      <a class="btn btn-primary mast-cta" href="https://github.com/xTerionsilker/project-capricorn/releases" target="_blank" rel="noopener noreferrer">Скачать <span>v2.6.0</span></a>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero" id="capture">
-      <div class="wrap hero-wrap">
-        <div class="hero-kicker">
-          <span class="led" aria-hidden="true"></span>
-          <span>01 / ЗАХВАТ СЕССИИ</span>
-          <span class="kicker-sep" aria-hidden="true">/</span>
-          <span>CAPRI@LOCAL</span>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="hero-tag"><span class="signal" aria-hidden="true"></span>Windows 11 x64 · .NET 11 · открытый код</p>
+          <h1 class="hero-title">КАПРИ</h1>
+          <p class="hero-lead">Компаньон, который живёт на рабочем столе: двигается, отвечает голосом, держит данные краями экрана и берёт на себя рутину.</p>
+          <p class="hero-sub">Голос обрабатывается на вашем компьютере. Настройки, языковые модели и ваши дела хранятся локально. Управление — голосом, текстовым терминалом и горячими клавишами.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/xTerionsilker/project-capricorn/releases" target="_blank" rel="noopener noreferrer">Скачать релиз</a>
+            <a class="btn btn-line" href="https://github.com/xTerionsilker/project-capricorn" target="_blank" rel="noopener noreferrer">Исходный код</a>
+          </div>
+          <p class="hero-foot">Лицензия MIT · запуск без прав администратора · при первом запуске — короткая сцена «взлома»</p>
         </div>
 
-        <div class="hero-display">
-          <h1 class="hero-word">КАПРИ</h1>
-          <div class="hero-subline" aria-hidden="true">
-            <span>НЕ СОВЕТУЮ ЗАКРЫВАТЬ ЭТО ОКНО</span>
-            <span class="subline-rule"></span>
+        <div class="stage" aria-label="Макет рабочего стола с Капри">
+          <div class="stage-bar">
+            <span>ПРОСМОТР ИНТЕРФЕЙСА</span>
+            <span id="stage-status">ЗАГРУЗКА</span>
           </div>
-          <div class="entity" id="entity">
-            <span class="entity-corner ec-tl" aria-hidden="true"></span>
-            <span class="entity-corner ec-br" aria-hidden="true"></span>
-            <span class="entity-cross" id="entity-cross" aria-hidden="true"></span>
-            <div class="entity-bar">
-              <span>ENTITY_01 // CAPRI</span>
-              <span class="entity-state" id="entity-state">ONLINE</span>
+          <div class="desktop">
+            <div class="island island-telemetry">
+              <div class="island-head"><span>▤ ТЕЛЕМЕТРИЯ</span><b>ON</b></div>
+              <div class="island-body"><span>CPU</span><span>GPU</span><span>RAM</span><span>DSK</span><span>NET</span><span>T°</span><div class="island-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
             </div>
-            <button type="button" class="entity-btn" id="sprite-btn" aria-label="Нажми на Капри, чтобы услышать новую реплику">
-              <span class="entity-sprite-wrap" id="sprite-wrap">
-                <img src="assets/capri.png" alt="Капри — десктопный компаньон" id="capri-sprite" class="entity-sprite" />
-              </span>
+            <div class="island island-music">
+              <div class="island-head"><span>♫ МУЗЫКА</span><b>SPOTIFY</b></div>
+              <div class="island-body"><span class="track-name">СЕЙЧАС ИГРАЕТ</span><span class="track-line"><i></i></span><span class="track-meta">ОБЛОЖКА · ПРОГРЕСС · УПРАВЛЕНИЕ</span></div>
+            </div>
+            <div class="island island-battery">
+              <div class="island-head"><span>▰ БАТАРЕЯ</span><b>BT</b></div>
+              <div class="island-body"><span>МЫШЬ / КЛАВИАТУРА / НАУШНИКИ</span><div class="island-bars"><i></i><i></i><i></i></div></div>
+            </div>
+
+            <button class="sprite" id="sprite-btn" type="button" aria-label="Показать реплику Капри">
+              <img src="assets/capri.png" alt="Персонаж Капри" id="capri-sprite" />
+              <span class="sprite-hint" aria-hidden="true">НАЖМИ НА КАПРИ</span>
             </button>
-            <div class="entity-foot">
-              <span class="entity-hint">&gt; кликни — получи реплику</span>
-              <span id="quote-counter">01 / 07</span>
-            </div>
-          </div>
-        </div>
 
-        <div class="hero-grid">
-          <div class="hero-statement">
-            <p class="statement">Твой стол теперь мой.</p>
-            <p class="hero-copy">Десктопный компаньон, который не стоит в углу: летает поверх окон, слушает голос без облака, комментирует всё подряд и устраивает пранки с автоматическим откатом.</p>
-            <div class="cta-row">
-              <a class="btn btn-green" href="https://github.com/xTerionsilker/project-capricorn/releases" target="_blank" rel="noopener noreferrer">Скачать релиз</a>
-              <a class="btn btn-ghost" href="https://github.com/xTerionsilker/project-capricorn" target="_blank" rel="noopener noreferrer">Исходный код</a>
-            </div>
+            <p class="bubble" id="bubble" role="status" aria-live="polite"></p>
           </div>
-
-          <div class="terminal" id="terminal">
-            <div class="term-head">
-              <span>[CAPRI@LOCAL]:~$</span>
-              <span class="term-live" id="quote-signal">LIVE_FEED</span>
-            </div>
-            <p class="term-quote" id="quote-text" role="status" aria-live="polite">«О, новый пользователь. Он думает, что управляет этим ПК. Как мило.»</p>
-            <div class="term-foot">
-              <div class="meter-top"><span>ИМПУЛЬС ХАОСА</span><span id="chaos-value">00%</span></div>
-              <div class="meter-track"><div class="meter-fill" id="chaos-fill"></div></div>
-              <div class="term-buttons">
-                <button class="mini" type="button" id="btn-shake">Тряхнуть экран</button>
-                <button class="mini" type="button" id="btn-overdrive">Инверсия HUD</button>
-                <button class="mini" type="button" id="btn-spam">Реплика</button>
-              </div>
-            </div>
+          <div class="stage-foot">
+            <span>Островки раскрываются при наведении</span>
+            <span>Реплики — из приложения</span>
           </div>
         </div>
       </div>
     </section>
-    <section class="section dossier" id="dossier">
-      <div class="wrap dossier-grid">
-        <div class="section-label"><span class="label-num">02</span><span>ДОСЬЕ</span></div>
-        <div class="dossier-main">
-          <p class="pull">«Я не ассистент. Я гостья, которая не собирается уходить.»</p>
-          <p class="dossier-copy">Она живёт у тебя на экране, реагирует на действия и разговаривает голосом без единого запроса в сеть. Никаких аккаунтов и телеметрии — только ты, ПК и её не совсем вежливое чувство юмора.</p>
+
+    <section class="factband" aria-label="Краткие сведения">
+      <div class="shell factband-grid">
+        <div class="fact"><span>ПЛАТФОРМА</span><strong>Windows 11 x64</strong></div>
+        <div class="fact"><span>ВЕРСИЯ</span><strong>2.6.0-release</strong></div>
+        <div class="fact"><span>ГОЛОС</span><strong>только локально</strong></div>
+        <div class="fact"><span>ЛИЦЕНЗИЯ</span><strong>MIT</strong></div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="shell">
+        <div class="section-intro">
+          <h2>Что под рукой</h2>
+          <p>Персонаж, голос, панель данных и набор команд — всё это работает в одном приложении и настраивается в восьми вкладках.</p>
         </div>
-        <ul class="spec-list">
-          <li><span>ПЛАТФОРМА</span><strong>Windows 11 x64</strong></li>
-          <li><span>СЕТЬ</span><strong>не нужна</strong></li>
-          <li><span>ГОЛОС</span><strong>локальный</strong></li>
-          <li><span>КОД</span><strong>открытый, MIT</strong></li>
+        <ul class="caprows">
+          <li class="caprow">
+            <span class="cap-key">OVERLAY</span>
+            <div class="cap-body"><h3>Персонаж поверх окон</h3><p>Капри можно таскать мышью и швырять по экрану с инерцией; у неё есть анимации прилёта и ухода. В полноэкранных играх эффекты сами встают на паузу.</p></div>
+          </li>
+          <li class="caprow">
+            <span class="cap-key">VOICE</span>
+            <div class="cap-body"><h3>Голос без облака</h3><p>Два локальных движка на выбор, распознавание в реальном времени и усиление микрофона. Команды начинаются с обращения «Капри», а в терминале оно не нужно.</p></div>
+          </li>
+          <li class="caprow">
+            <span class="cap-key">HUD</span>
+            <div class="cap-body"><h3>Три островка на краях экрана</h3><p>Музыка, заряд Bluetooth-устройств и телеметрия CPU / GPU / памяти / диска / сети / температуры. Каждый модуль закрепляется в одной из восьми точек и раскрывается при наведении.</p></div>
+          </li>
+          <li class="caprow">
+            <span class="cap-key">TERMINAL</span>
+            <div class="cap-body"><h3>Команды текстом</h3><p>Музыка, громкость, запуск и завершение программ, поиск, питание ПК, очистка временных файлов и данных браузеров. Справка — командой <code>help</code>.</p></div>
+          </li>
+          <li class="caprow">
+            <span class="cap-key">PLAN</span>
+            <div class="cap-body"><h3>Напоминания и календарь</h3><p>Дела по расписанию с повторами и ранним оповещением. Окно срабатывания не обойти: алерты приходят даже в фокус-режиме. Вкладка <code>[08] ПЛАН</code> или <code>Ctrl+Alt+P</code>.</p></div>
+          </li>
+          <li class="caprow">
+            <span class="cap-key">AUTO</span>
+            <div class="cap-body"><h3>Автоматизация и пресеты</h3><p>Статус трека в Discord, глобальные горячие клавиши, автозапуск с Windows, запуск по USB-флешке, режим экономии ресурсов, обновления с GitHub и именованные наборы приложений одной командой.</p></div>
+          </li>
+          <li class="caprow">
+            <span class="cap-key">FOCUS</span>
+            <div class="cap-body"><h3>Фокус-режим с мгновенным откатом</h3><p>Скрывает глитчи, островки и напоминания о себе, оставляя дискретный индикатор. Возврат — командой «паника», тем же биндом или средним кликом по иконке в трее.</p></div>
+          </li>
         </ul>
       </div>
     </section>
 
-    <section class="section protocols" id="protocols">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="section-label"><span class="label-num">03</span><span>ПРОТОКОЛЫ</span></div>
-          <h2>Четыре модуля. Ни одного тихого.</h2>
+    <section class="section section-alt" id="data">
+      <div class="shell data-grid">
+        <div class="data-copy">
+          <h2>Честно о данных</h2>
+          <p>Аудио с микрофона обрабатывается на вашем компьютере и не уходит в облако: распознавание работает локально, без аккаунта.</p>
+          <p>Сеть нужна только для обновлений с GitHub, загрузки языковой модели, поиска на YouTube и статуса в Discord. Всё остальное — настройки, модели, напоминания и календарь — лежит в локальной папке приложения.</p>
         </div>
-
-        <div class="proto-grid">
-          <article class="proto proto-wide">
-            <div class="proto-copy">
-              <div class="proto-top"><span class="proto-num">01</span><span class="proto-tag">OVERLAY_ENGINE</span></div>
-              <h3>Живёт поверх любых окон</h3>
-              <p>Таскай мышкой, кидай через весь монитор с физикой отскока от краёв экрана или сворачивай в трей, когда нужно сосредоточиться. Она всё равно вернётся.</p>
-            </div>
-            <div class="proto-visual arena" aria-hidden="true">
-              <span class="arena-chip">CAPRI</span>
-              <span class="arena-label">BOUNCE_SIM // 60FPS</span>
-            </div>
-          </article>
-
-          <article class="proto">
-            <div class="proto-top"><span class="proto-num">02</span><span class="proto-tag">CHAOS_PROTOCOL</span></div>
-            <h3>Характер с подвохом</h3>
-            <p>Комментирует без приглашения и иногда устраивает пранки — всегда с автоматическим откатом.</p>
-            <div class="proto-visual radar" aria-hidden="true">
-              <span class="radar-ring"></span>
-              <span class="radar-text">ROLLBACK_READY</span>
-            </div>
-          </article>
-
-          <article class="proto">
-            <div class="proto-top"><span class="proto-num">03</span><span class="proto-tag">OFFLINE_VOICE</span></div>
-            <h3>Голос без облака</h3>
-            <p>Распознавание целиком на твоём ПК. Музыка, громкость, программы — без API и чужих серверов.</p>
-            <div class="proto-visual eq" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-            </div>
-          </article>
-
-          <article class="proto">
-            <div class="proto-top"><span class="proto-num">04</span><span class="proto-tag">HUD_WIDGETS</span></div>
-            <h3>Островки под рукой</h3>
-            <p>Компактные модули для музыки и заряда Bluetooth-устройств в том же терминальном стиле.</p>
-            <div class="proto-visual player" aria-hidden="true">
-              <span class="player-tag">AUDIO_LINK</span>
-              <span class="player-track"><span class="player-fill"></span></span>
-              <span class="player-bt">BT 84%</span>
-            </div>
-          </article>
+        <div class="data-panel">
+          <div class="panel-head"><span>ЛОКАЛЬНО / СЕТЬ</span><span>CAPRI.EXE</span></div>
+          <dl class="data-list">
+            <div><dt>Голос</dt><dd>Обработка на ПК, аудио не отправляется в сеть</dd></div>
+            <div><dt>Хранение</dt><dd><code>%AppData%\ProjectCapricorn</code> — настройки, модели, напоминания, календарь</dd></div>
+            <div><dt>Сеть</dt><dd>Обновления с GitHub, языковая модель, YouTube, Discord</dd></div>
+            <div><dt>Права</dt><dd>Обычный запуск без прав; UAC — только для операций с меткой <code>[ADMIN]</code></dd></div>
+          </dl>
         </div>
       </div>
     </section>
-    <section class="section deploy" id="deploy">
-      <div class="wrap deploy-grid">
-        <div class="deploy-copy-block">
-          <div class="section-label"><span class="label-num">04</span><span>ДЕПЛОЙ</span></div>
-          <h2 class="deploy-title">Забирай её.</h2>
-          <p class="deploy-copy">Скачай релиз, распакуй архив, запусти. Она поселится у тебя на рабочем столе — и, обещает, будет вести себя хорошо. На своих условиях.</p>
-          <div class="cta-row">
-            <a class="btn btn-green" href="https://github.com/xTerionsilker/project-capricorn/releases" target="_blank" rel="noopener noreferrer">Скачать релиз</a>
-            <a class="btn btn-ghost" href="https://github.com/xTerionsilker/project-capricorn" target="_blank" rel="noopener noreferrer">Открыть репозиторий</a>
-          </div>
+
+    <section class="section" id="start">
+      <div class="shell">
+        <div class="section-intro">
+          <h2>Как начать</h2>
+          <p>Потребуется Windows 11 x64 и .NET 11 Desktop Runtime. Установка занимает меньше минуты.</p>
         </div>
-        <div class="deploy-visual">
-          <div class="chip-cell">
-            <span class="chip-bracket bt-l" aria-hidden="true"></span>
-            <span class="chip-bracket bt-r" aria-hidden="true"></span>
-            <img src="assets/capri_chip.png" alt="Биочип Капри" class="chip-img" />
-          </div>
-          <p class="chip-line">[CAPRI] «Почти обещаю не переворачивать монитор.»</p>
-        </div>
+        <ol class="steps">
+          <li class="step"><span class="step-n">01</span><h3>Скачайте архив</h3><p><code>ProjectCapricorn.zip</code> со страницы релизов на GitHub.</p></li>
+          <li class="step"><span class="step-n">02</span><h3>Распакуйте и запустите</h3><p>Распакуйте в постоянную папку и откройте <code>ProjectCapricorn.exe</code>. Права администратора для старта не нужны.</p></li>
+          <li class="step"><span class="step-n">03</span><h3>Включите голос</h3><p>В настройках выберите движок распознавания — языковая модель загрузится сама. Скажите «Капри» и дайте команду.</p></li>
+        </ol>
       </div>
     </section>
   </main>
 
   <footer class="foot">
-    <div class="wrap foot-in">
-      <span>PROJECT CAPRICORN // CAPRI</span>
-      <span>Windows 11 x64 / MIT</span>
+    <div class="shell foot-in">
+      <span>◆ PROJECT CAPRICORN · v2.6.0-release</span>
+      <span>Windows 11 x64 · MIT</span>
+      <a href="https://github.com/xTerionsilker/project-capricorn" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="#top">Наверх</a>
     </div>
   </footer>
 
   <script src="script.js"></script>
-  </main>
 </body>
 </html>
